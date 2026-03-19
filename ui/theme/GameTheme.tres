@@ -1,0 +1,28 @@
+[gd_resource type="Theme" format=3 uid="uid://game_theme"]
+
+; GameTheme.tres
+; Base Godot Theme resource.
+; Assign to the root Control of each screen, or set as the project default
+; in Project Settings → GUI → Theme → Custom.
+;
+; Colours and font sizes are also set inline on individual nodes in .tscn
+; files for fine-grained control; this resource handles structural defaults.
+
+[resource]
+
+; ── Button default style ─────────────────────────────────────────────────────
+; StyleBoxFlat with transparent background, no border — hover/press handled
+; by theme_override_colors on individual buttons in the .tscn.
+
+Button/styles/normal   = null
+Button/styles/hover    = null
+Button/styles/pressed  = null
+Button/styles/disabled = null
+Button/styles/focus    = null
+
+; ── Label ────────────────────────────────────────────────────────────────────
+Label/colors/font_color = Color(0.847, 0.800, 0.745, 1)
+
+; ── Separator ────────────────────────────────────────────────────────────────
+HSeparator/constants/separation = 2
+VSeparator/constants/separation = 2

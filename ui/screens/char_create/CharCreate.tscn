@@ -1,0 +1,206 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/screens/char_create/CharCreate.gd" id="1"]
+
+[sub_resource type="CapsuleMesh" id="1"]
+radius = 0.4
+height = 2.0
+
+[sub_resource type="PlaneMesh" id="2"]
+size = Vector2(4, 4)
+
+[sub_resource type="StandardMaterial3D" id="3"]
+albedo_color = Color(0.20, 0.18, 0.26, 1)
+
+[sub_resource type="StandardMaterial3D" id="4"]
+albedo_color = Color(0.04, 0.03, 0.07, 1)
+
+[node name="CharCreate" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.016, 0.012, 0.039, 1)
+
+[node name="Layout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left   = 24
+theme_override_constants/margin_right  = 24
+theme_override_constants/margin_top    = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="OuterVBox" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ScreenTitle" type="Label" parent="Layout/OuterVBox"]
+layout_mode = 2
+text = "CREATE YOUR CULTIVATOR"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.788, 0.659, 0.298, 1)
+
+[node name="TitleDivider" type="HSeparator" parent="Layout/OuterVBox"]
+layout_mode = 2
+theme_override_colors/separator_color = Color(0.788, 0.659, 0.298, 0.3)
+
+[node name="MainRow" type="HBoxContainer" parent="Layout/OuterVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+; ═══════════════════════════════════════════════════════
+; LEFT — style icon selector
+; ═══════════════════════════════════════════════════════
+[node name="Left" type="VBoxContainer" parent="Layout/OuterVBox/MainRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(260, 0)
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="MaleSection" type="VBoxContainer" parent="Layout/OuterVBox/MainRow/Left"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LabelMale" type="Label" parent="Layout/OuterVBox/MainRow/Left/MaleSection"]
+layout_mode = 2
+text = "MALE"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.5, 0.7, 1.0, 0.9)
+
+[node name="MaleGrid" type="GridContainer" parent="Layout/OuterVBox/MainRow/Left/MaleSection"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="GenderDivider" type="HSeparator" parent="Layout/OuterVBox/MainRow/Left"]
+layout_mode = 2
+theme_override_colors/separator_color = Color(0.788, 0.659, 0.298, 0.2)
+
+[node name="FemaleSection" type="VBoxContainer" parent="Layout/OuterVBox/MainRow/Left"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LabelFemale" type="Label" parent="Layout/OuterVBox/MainRow/Left/FemaleSection"]
+layout_mode = 2
+text = "FEMALE"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1.0, 0.5, 0.8, 0.9)
+
+[node name="FemaleGrid" type="GridContainer" parent="Layout/OuterVBox/MainRow/Left/FemaleSection"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+; ═══════════════════════════════════════════════════════
+; CENTER — 3D preview + info labels
+; ═══════════════════════════════════════════════════════
+[node name="Center" type="VBoxContainer" parent="Layout/OuterVBox/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="LabelPreview" type="Label" parent="Layout/OuterVBox/MainRow/Center"]
+layout_mode = 2
+text = "Select a style"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.788, 0.659, 0.298, 1)
+
+[node name="LabelPath" type="Label" parent="Layout/OuterVBox/MainRow/Center"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.600, 0.560, 0.500, 0.9)
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="Layout/OuterVBox/MainRow/Center"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Layout/OuterVBox/MainRow/Center/ViewportContainer"]
+size = Vector2i(480, 460)
+render_target_update_mode = 4
+
+[node name="Scene3D" type="Node3D" parent="Layout/OuterVBox/MainRow/Center/ViewportContainer/SubViewport"]
+
+[node name="Camera3D" type="Camera3D" parent="Layout/OuterVBox/MainRow/Center/ViewportContainer/SubViewport/Scene3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 4.5)
+fov = 40.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Layout/OuterVBox/MainRow/Center/ViewportContainer/SubViewport/Scene3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 3)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="FillLight" type="OmniLight3D" parent="Layout/OuterVBox/MainRow/Center/ViewportContainer/SubViewport/Scene3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 2)
+light_color = Color(0.788, 0.659, 0.298, 1)
+light_energy = 0.8
+omni_range = 10.0
+
+[node name="Mannequin" type="MeshInstance3D" parent="Layout/OuterVBox/MainRow/Center/ViewportContainer/SubViewport/Scene3D"]
+mesh = SubResource("1")
+surface_material_override/0 = SubResource("3")
+
+[node name="Ground" type="MeshInstance3D" parent="Layout/OuterVBox/MainRow/Center/ViewportContainer/SubViewport/Scene3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.05, 0)
+mesh = SubResource("2")
+surface_material_override/0 = SubResource("4")
+
+; ═══════════════════════════════════════════════════════
+; BOTTOM — name input + buttons
+; ═══════════════════════════════════════════════════════
+[node name="Bottom" type="HBoxContainer" parent="Layout/OuterVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnBack" type="Button" parent="Layout/OuterVBox/Bottom"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 48)
+text = "< BACK"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.549, 0.486, 0.431, 1)
+theme_override_colors/font_hover_color = Color(0.788, 0.659, 0.298, 1)
+
+[node name="NameBar" type="PanelContainer" parent="Layout/OuterVBox/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameInput" type="LineEdit" parent="Layout/OuterVBox/Bottom/NameBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "Enter your cultivator name..."
+max_length = 24
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.847, 0.800, 0.745, 1)
+theme_override_colors/font_placeholder_color = Color(0.400, 0.360, 0.320, 1)
+caret_blink = true
+
+[node name="BtnCreate" type="Button" parent="Layout/OuterVBox/Bottom"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 48)
+text = "BEGIN CULTIVATION"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.788, 0.659, 0.298, 1)
+theme_override_colors/font_hover_color = Color(0.910, 0.788, 0.416, 1)
+theme_override_colors/font_disabled_color = Color(0.314, 0.275, 0.353, 1)
